@@ -93,9 +93,6 @@ export const PlanTable = () => {
     },
     [
       useTableColumnSizing_unstable({ columnSizingOptions, onColumnResize }),
-      // useTableSort({
-      //   defaultSortState: { sortColumn: "name", sortDirection: "ascending" },
-      // }),
       useTableSort({
         sortState,
         onSortChange: (e, nextSortState) => setSortState(nextSortState),
@@ -113,12 +110,12 @@ export const PlanTable = () => {
   const rows = sort(getRows());
 
   useEffect(() => {
-    if (plan !== null) {
-      setData(plan);
-      setOverallProducedPercent(Number(getOverallProducedPercent(plan)));
-      setRefreshInterval(100000);
-    }
-  }, [plan]);
+  if (plan !== null) {
+    setData(plan);
+    setOverallProducedPercent(Number(getOverallProducedPercent(plan)));
+    setRefreshInterval(300000);
+  }
+}, [plan, setRefreshInterval]);
 
   if (error != null) {
     return (<>{JSON.stringify(error)}</>);
@@ -184,9 +181,9 @@ export const PlanTable = () => {
             ))}
           </TableBody>
         </Table>
-        <div style={{display: "flex", fontSize: "1.5rem", flexDirection: "row", justifyContent: "space-between", marginLeft: "20px", marginRight: "60px", marginTop: "20px", marginBottom: "20px"}}>
+        <div style={{display: "flex", fontSize: "1.5rem", flexDirection: "row", justifyContent: "space-between", marginLeft: "20px", marginRight: "60px", marginTop: "20px", marginBottom: "60px"}}>
                   <div><span style={{fontFamily: "Tahoma, sans-serif", color: "#0077c1"}}>Updates every 5 minutes</span></div>
-                  <div><span style={{fontFamily: "Tahoma, sans-serif", color: "#0077c1"}}>Overall: {overallProducedPercent}%</span></div>
+                  <div><span style={{fontFamily: "Tahoma, sans-serif", color: "#0077c1"}}>Overall plan fulfilment {overallProducedPercent}%</span></div>
         </div>
       </>
     );

@@ -14,7 +14,7 @@ export const DateTime = () => {
 
     return(
         <>
-            <p style={{display: "inline-block", color: "white"}}> Date : {date.toLocaleDateString()}</p>
+            <p style={{display: "inline-block", color: "white"}}> Date : {date.toLocaleDateString()}</p><br/>
             <p style={{display: "inline-block", color: "white"}}> Time : {date.toLocaleTimeString()}</p>
 
         </>

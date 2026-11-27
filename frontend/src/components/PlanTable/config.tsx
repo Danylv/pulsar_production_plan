@@ -2,7 +2,6 @@ import {
     TableColumnDefinition,
     TableCellLayout,
     createTableColumn,
-    Avatar,
   } from "@fluentui/react-components";
 
   function getProducedPercent(produced: any, inplan: any) {
@@ -81,20 +80,17 @@ export const columnsDef: TableColumnDefinition<Item>[] = [
       },
     }),
     createTableColumn<Item>({
-      columnId: "lacks",
-      renderHeaderCell: () => <span style={{ color: "#0077c1" }}>Lacks</span>,
-      renderCell: (item: Item) => (
-        <TableCellLayout style={{ color: "red" }}>
-          {Number(item.inplan) - Number(item.produced)}
-        </TableCellLayout>
-      ),
-  
-      compare: (a, b) => {
-        const aLackValue = Number(a.inplan) - Number(a.produced);
-        const bLackValue = Number(b.inplan) - Number(b.produced);
-        return aLackValue - bLackValue;
-      },
-    }),
+  columnId: "lacks",
+  renderHeaderCell: () => <span style={{ color: "#0077c1" }}>Lacks</span>,
+  renderCell: (item: Item) => {
+    const diff = Number(item.produced) - Number(item.inplan);
+    return (
+      <TableCellLayout style={{ color: diff < 0 ? "red" : "green" }}>
+        {diff > 0 ? `+${diff}` : diff}
+      </TableCellLayout>
+    );
+  },
+}),
     createTableColumn<Item>({
       columnId: "inplan",
       renderHeaderCell: () => <span style={{ color: "#0077c1" }}>Inplan</span>,

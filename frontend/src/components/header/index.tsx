@@ -19,12 +19,7 @@ export const Header = () => {
             <li className={styles.navbar_item}>
               <CurrentDateTime />
             </li>
-            <li className={styles.navbar_item}>
-              <NavLink style={{ fontFamily: "Arial, Helvetica, sans-serif", fontSize: "1.3rem", textDecoration: "none", color: "white"}} to="/graphics">Graphics</NavLink>
-            </li>
-            <li>
-              <NavLink style={{ fontFamily: "Arial, Helvetica, sans-serif", fontSize: "1.3rem", textDecoration: "none", color: "white"}} to="/report">Report</NavLink>
-            </li>
+            
           </ul>
         </div>
       </nav>
