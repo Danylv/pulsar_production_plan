@@ -29,18 +29,9 @@ npm start
 
 ## Database file
 
-Test DBF file is included in the repository or put your own at `backend/up04.DBF`, or set the path through the `DBF_PATH` environment variable.
-
-To generate a test file with fake data:
+Test database DBF file is not included in the repository. Put your own at (`backend/up04.dbf`) or generate a test file with fake data:
 
 ```
 cd backend
 node make-test-dbf.js
-```
-
-## Project structure
-
-```
-frontend/   React app
-backend/    Express API server
 ```
